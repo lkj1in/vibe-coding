@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>서울대학교 입시정보 — 2026 공지사항</title>
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
+
+/* ── DESIGN TOKENS ── */
+:root {
+  --color-black:    #1d1d1f;
+  --color-gray-900: #3d3d3f;
+  --color-gray-600: #6e6e73;
+  --color-gray-300: #d2d2d7;
+  --color-gray-200: #e0e0e5;
+  --color-gray-100: #ebebef;
+  --color-gray-50:  #f5f5f7;
+  --color-white:    #ffffff;
+
+  --color-blue-700: #0056b3;
+  --color-blue-600: #0071e3;
+  --color-blue-500: #0077ed;
+  --color-blue-tint:#e8f1ff;
+  --color-blue-bg:  #f0f4ff;
+
+  --color-red-600:        #cc0000;
+  --color-red-tint:       #ffe8e8;
+  --color-green-700:      #006622;
+  --color-green-tint:     #e4f5ec;
+  --color-purple-700:     #5000cc;
+  --color-purple-tint:    #f0ebff;
+  --color-amber-700:      #995500;
+  --color-amber-tint:     #fff4e0;
+  --color-warning-bg:     #fff8ec;
+  --color-warning-border: #ffe0a0;
+  --color-warning-text:   #6e5500;
+
+  --font-system: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+
+  --radius-full: 100px;
+  --radius-xl:   20px;
+  --radius-lg:   16px;
+  --radius-md:   12px;
+  --radius-sm:   9px;
+  --radius-xs:   6px;
+
+  --shadow-card: 0 8px 32px rgba(0,0,0,0.08);
+  --shadow-tab:  0 1px 4px rgba(0,0,0,0.12), 0 0 0 0.5px rgba(0,0,0,0.06);
+
+  --duration-fast:   0.15s;
+  --duration-normal: 0.25s;
+  --duration-slow:   0.4s;
+  --duration-reveal: 0.7s;
+
+  --max-width: 980px;
+  --nav-height: 52px;
+}
+
+body {
+  font-family: var(--font-system);
+  background: var(--color-white);
+  color: var(--color-black);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: var(--nav-height);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  transition: border-color var(--duration-normal);
+}
+.nav-logo {
+  font-size: 1rem; font-weight: 700; letter-spacing: -0.03em;
+  color: var(--color-black); text-decoration: none;
+  display: flex; align-items: center; gap: 8px;
+}
+.nav-logo-mark {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--color-blue-600);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 0.75rem; font-weight: 700;
+}
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a {
+  color: var(--color-gray-600); font-size: 0.78rem;
+  text-decoration: none; letter-spacing: 0.01em;
+  transition: color var(--duration-normal);
+}
+.nav-links a:hover { color: var(--color-black); }
+.nav-badge {
+  font-size: 0.72rem; color: var(--color-gray-600);
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--radius-full); padding: 3px 12px;
+}
+@media (max-width: 680px) { .nav-links { display: none; } }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100svh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 8rem 2rem 6rem;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 55% at 50% 30%, var(--color-blue-bg) 0%, var(--color-white) 70%);
+}
+.hero-eyebrow {
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+  color: var(--color-blue-600); text-transform: uppercase;
+  margin-bottom: 1.2rem; position: relative; z-index: 1;
+  opacity: 0; animation: fadeUp 0.8s 0.2s ease forwards;
+}
+.hero-title {
+  font-size: clamp(2.8rem, 7vw, 6rem); font-weight: 700;
+  line-height: 1.04; letter-spacing: -0.04em;
+  position: relative; z-index: 1;
+  opacity: 0; animation: fadeUp 0.9s 0.35s ease forwards;
+}
+.hero-title em { font-style: normal; color: var(--color-blue-600); }
+.hero-sub {
+  font-size: clamp(1rem, 2.5vw, 1.25rem); color: var(--color-gray-600);
+  margin-top: 1.4rem; line-height: 1.6; max-width: 480px;
+  position: relative; z-index: 1;
+  opacity: 0; animation: fadeUp 0.9s 0.5s ease forwards;
+}
+.hero-cta-row {
+  display: flex; flex-wrap: wrap; gap: 4px; justify-content: center;
+  margin-top: 2.4rem; position: relative; z-index: 1;
+  opacity: 0; animation: fadeUp 0.9s 0.65s ease forwards;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 14px 28px; border-radius: var(--radius-full);
+  background: var(--color-blue-600); color: #fff;
+  font-size: 0.95rem; font-weight: 500; text-decoration: none;
+  border: none; cursor: pointer; font-family: var(--font-system);
+  transition: background var(--duration-normal), transform var(--duration-fast);
+}
+.btn-primary:hover  { background: var(--color-blue-500); transform: scale(1.02); }
+.btn-primary:active { transform: scale(0.98); }
+.btn-ghost {
+  display: inline-flex; align-items: center;
+  padding: 14px 24px; border-radius: var(--radius-full);
+  background: transparent; color: var(--color-blue-600);
+  font-size: 0.95rem; font-weight: 500; text-decoration: none;
+  border: none; cursor: pointer; font-family: var(--font-system);
+  transition: color var(--duration-normal);
+}
+.btn-ghost:hover { color: var(--color-blue-500); }
+.btn-ghost::after { content: ' ›'; }
+
+/* scroll line */
+.scroll-hint {
+  position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center;
+  z-index: 1; opacity: 0; animation: fadeIn 1s 1.4s ease forwards;
+}
+.scroll-line {
+  width: 1px; height: 44px;
+  background: linear-gradient(to bottom, transparent, var(--color-gray-300));
+  animation: scrollLine 2s ease-in-out infinite;
+}
+
+/* ── STATS ROW ── */
+.stats-row {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  background: var(--color-gray-50);
+  border-top: 1px solid var(--color-gray-200);
+  border-bottom: 1px solid var(--color-gray-200);
+}
+.stat-cell {
+  padding: 2.2rem 1.5rem; text-align: center;
+  border-right: 1px solid var(--color-gray-200);
+  transition: background var(--duration-normal);
+}
+.stat-cell:last-child { border-right: none; }
+.stat-cell:hover { background: var(--color-gray-100); }
+.stat-num {
+  font-size: 2.4rem; font-weight: 700; letter-spacing: -0.04em;
+  display: block; margin-bottom: 0.3rem; color: var(--color-black);
+}
+.stat-label { font-size: 0.75rem; color: var(--color-gray-600); }
+@media (max-width: 640px) { .stats-row { grid-template-columns: repeat(2,1fr); } }
+
+/* ── SECTIONS ── */
+section { padding: 6rem 2rem; }
+.section-inner { max-width: var(--max-width); margin: 0 auto; }
+.eyebrow {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+  color: var(--color-blue-600); text-transform: uppercase; margin-bottom: 0.9rem;
+}
+.sec-title {
+  font-size: clamp(1.8rem, 4.5vw, 3rem); font-weight: 700;
+  letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 1rem;
+}
+.sec-body {
+  font-size: 1.05rem; color: var(--color-gray-600);
+  line-height: 1.65; max-width: 520px;
+}
+
+/* ── NOTICE GRID ── */
+.notice-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 12px;
+  margin-top: 3rem;
+}
+@media (max-width: 800px) { .notice-grid { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 500px) { .notice-grid { grid-template-columns: 1fr; } }
+
+.notice-card {
+  background: var(--color-gray-50); border-radius: var(--radius-xl);
+  padding: 1.6rem; cursor: pointer;
+  transition: background var(--duration-normal), transform var(--duration-normal), box-shadow var(--duration-normal);
+  text-decoration: none; color: inherit; display: block;
+  position: relative; overflow: hidden;
+}
+.notice-card:hover {
+  background: var(--color-white);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card);
+}
+.notice-card-num {
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+  color: var(--color-gray-300); text-transform: uppercase; margin-bottom: 0.8rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.notice-card-num .year-badge {
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em;
+  padding: 2px 8px; border-radius: var(--radius-full);
+}
+.notice-card h3 {
+  font-size: 0.95rem; font-weight: 600; letter-spacing: -0.02em;
+  line-height: 1.4; margin-bottom: 0.9rem; color: var(--color-black);
+}
+.notice-card-date {
+  font-size: 0.72rem; color: var(--color-gray-300); margin-bottom: 0.8rem;
+}
+.notice-card-body {
+  font-size: 0.82rem; color: var(--color-gray-600); line-height: 1.6;
+}
+.notice-card-arrow {
+  position: absolute; bottom: 1.4rem; right: 1.4rem;
+  font-size: 1rem; color: var(--color-gray-300);
+  transition: color var(--duration-normal), transform var(--duration-normal);
+}
+.notice-card:hover .notice-card-arrow {
+  color: var(--color-blue-600); transform: translate(3px,-3px);
+}
+
+/* ── HIGHLIGHT SECTION ── */
+.highlight-bg { background: var(--color-gray-50); }
+
+.change-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  margin-top: 2.5rem;
+}
+@media (max-width: 640px) { .change-grid { grid-template-columns: 1fr; } }
+
+.change-card {
+  background: var(--color-white); border-radius: var(--radius-xl);
+  padding: 1.8rem; border: 1px solid var(--color-gray-200);
+  transition: box-shadow var(--duration-normal), transform var(--duration-normal);
+}
+.change-card:hover { box-shadow: var(--shadow-card); transform: translateY(-2px); }
+.change-card-label {
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--color-gray-300); margin-bottom: 0.9rem;
+  display: flex; align-items: center; gap: 6px;
+}
+.change-card-label-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+}
+.change-card h3 {
+  font-size: 1.05rem; font-weight: 600; letter-spacing: -0.02em;
+  margin-bottom: 1rem; color: var(--color-black);
+}
+.item-list { list-style: none; }
+.item-list li {
+  padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.06);
+  font-size: 0.87rem; line-height: 1.55; color: var(--color-gray-900);
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.item-list li:last-child { border-bottom: none; }
+.item-list li::before {
+  content: ''; display: inline-block; width: 5px; height: 5px;
+  border-radius: 50%; background: var(--color-blue-600);
+  flex-shrink: 0; margin-top: 7px;
+}
+
+/* ── 정원 변경 표 ── */
+.quota-table {
+  width: 100%; border-collapse: collapse; margin-top: 1.5rem;
+  font-size: 0.87rem;
+}
+.quota-table th {
+  background: var(--color-gray-50); padding: 10px 14px;
+  text-align: left; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--color-gray-600); border-bottom: 1px solid var(--color-gray-200);
+}
+.quota-table td {
+  padding: 10px 14px; border-bottom: 1px solid var(--color-gray-100);
+  color: var(--color-gray-900);
+}
+.quota-table tr:last-child td { border-bottom: none; }
+.quota-arrow { color: var(--color-gray-300); margin: 0 4px; }
+.quota-new { color: var(--color-blue-600); font-weight: 600; }
+.quota-plus {
+  display: inline-block; font-size: 0.72rem; font-weight: 600;
+  color: var(--color-green-700); background: var(--color-green-tint);
+  padding: 1px 6px; border-radius: var(--radius-full);
+}
+
+/* ── 자유전공 섹션 ── */
+.major-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 12px;
+  margin-top: 2rem;
+}
+@media (max-width: 640px) { .major-grid { grid-template-columns: 1fr; } }
+
+.major-card {
+  background: var(--color-gray-50); border-radius: var(--radius-lg); padding: 1.4rem;
+  text-align: center;
+}
+.major-card-num {
+  font-size: 2rem; font-weight: 700; letter-spacing: -0.04em;
+  color: var(--color-black); margin-bottom: 4px;
+}
+.major-card-sub { font-size: 0.72rem; color: var(--color-gray-600); }
+.major-card-name { font-size: 0.9rem; font-weight: 600; margin-top: 8px; color: var(--color-black); }
+
+/* ── 체크리스트 ── */
+.checklist-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 12px;
+  margin-top: 2.5rem;
+}
+@media (max-width: 640px) { .checklist-grid { grid-template-columns: 1fr; } }
+
+.checklist-card {
+  background: var(--color-gray-50); border-radius: var(--radius-xl); padding: 1.8rem;
+  transition: background var(--duration-normal), transform var(--duration-normal);
+}
+.checklist-card:hover { background: var(--color-gray-100); transform: translateY(-2px); }
+.checklist-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+.checklist-title {
+  font-size: 1rem; font-weight: 600; letter-spacing: -0.02em;
+  margin-bottom: 0.3rem; color: var(--color-black);
+}
+.checklist-sub { font-size: 0.78rem; color: var(--color-gray-600); margin-bottom: 1.2rem; }
+.check-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);
+  font-size: 0.83rem; line-height: 1.5; color: var(--color-gray-900);
+}
+.check-item:last-child { border-bottom: none; }
+.check-icon {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--color-blue-tint); color: var(--color-blue-600);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.6rem; font-weight: 700; flex-shrink: 0; margin-top: 2px;
+}
+
+/* ── 교사 상담소 ── */
+.consult-card {
+  background: var(--color-gray-50); border-radius: var(--radius-xl);
+  padding: 2rem; margin-top: 2.5rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  align-items: start;
+}
+@media (max-width: 640px) { .consult-card { grid-template-columns: 1fr; } }
+
+.consult-info-row {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 0.7rem 0; border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.consult-info-row:last-child { border-bottom: none; }
+.consult-key {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--color-gray-300);
+  min-width: 60px; margin-top: 1px; flex-shrink: 0;
+}
+.consult-val { font-size: 0.88rem; color: var(--color-gray-900); line-height: 1.55; }
+.consult-val strong { color: var(--color-black); font-weight: 600; }
+
+.warn-list { list-style: none; }
+.warn-list li {
+  display: flex; gap: 8px; align-items: flex-start;
+  padding: 0.55rem 0; border-bottom: 1px solid rgba(0,0,0,0.06);
+  font-size: 0.83rem; line-height: 1.5; color: var(--color-gray-900);
+}
+.warn-list li:last-child { border-bottom: none; }
+.warn-list li::before {
+  content: '!'; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--color-amber-tint); color: var(--color-amber-700);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem; font-weight: 700; flex-shrink: 0; margin-top: 2px;
+}
+
+/* ── TAGS ── */
+.tag {
+  display: inline-block; padding: 4px 11px;
+  border-radius: var(--radius-full); font-size: 0.72rem; font-weight: 500;
+}
+.tag-blue   { background: var(--color-blue-tint);   color: var(--color-blue-700); }
+.tag-red    { background: var(--color-red-tint);    color: var(--color-red-600); }
+.tag-green  { background: var(--color-green-tint);  color: var(--color-green-700); }
+.tag-purple { background: var(--color-purple-tint); color: var(--color-purple-700); }
+.tag-amber  { background: var(--color-amber-tint);  color: var(--color-amber-700); }
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1rem; }
+
+/* ── NOTICE BOX ── */
+.notice-box {
+  background: var(--color-warning-bg); border: 1px solid var(--color-warning-border);
+  border-radius: var(--radius-lg); padding: 1.4rem 1.8rem;
+  display: flex; gap: 1rem; align-items: flex-start; max-width: 680px; margin: 3rem auto 0;
+}
+.notice-box p { font-size: 0.87rem; color: var(--color-warning-text); line-height: 1.65; }
+.notice-box strong { color: #4a3800; }
+
+/* ── LINK PILLS ── */
+.link-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 2rem; }
+.link-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 20px; border-radius: var(--radius-full); font-size: 0.83rem;
+  font-weight: 500; text-decoration: none; border: 1px solid var(--color-gray-300);
+  color: var(--color-black); background: var(--color-white);
+  transition: background var(--duration-normal);
+}
+.link-pill:hover { background: var(--color-gray-50); }
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: var(--color-gray-200); max-width: var(--max-width); margin: 0 auto; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 3rem 2rem; text-align: center;
+  background: var(--color-gray-50); border-top: 1px solid var(--color-gray-200);
+}
+footer p { font-size: 0.78rem; color: var(--color-gray-600); margin-bottom: 0.3rem; }
+footer a { color: var(--color-blue-600); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scrollLine {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.reveal {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity var(--duration-reveal) ease, transform var(--duration-reveal) ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: 0.1s; }
+.d2 { transition-delay: 0.18s; }
+.d3 { transition-delay: 0.26s; }
+.d4 { transition-delay: 0.34s; }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">SNU</div>
+    서울대 입시정보
+  </a>
+  <div class="nav-links">
+    <a href="#notices">공지 목록</a>
+    <a href="#changes">주요 변경</a>
+    <a href="#checklist">대상별 안내</a>
+    <a href="#consult">교사 상담</a>
+  </div>
+  <div class="nav-badge">2026 수집</div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-eyebrow">서울대학교 입학본부 공지사항</p>
+  <h1 class="hero-title">서울대학교<br><em>입시정보 가이드</em></h1>
+  <p class="hero-sub">2026년 6월 기준 입학본부 게시판에 올라온<br>9건의 공지사항을 한눈에 정리했습니다.</p>
+  <div class="hero-cta-row">
+    <a href="#notices" class="btn-primary">공지 목록 보기</a>
+    <a href="#checklist" class="btn-ghost">대상별 체크리스트</a>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div></div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats-row">
+  <div class="stat-cell">
+    <span class="stat-num" data-target="9" data-suffix="건">—</span>
+    <span class="stat-label">전체 공지사항</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num" data-target="2027" data-suffix="">—</span>
+    <span class="stat-label">수시모집 안내 학년도</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num" data-target="2028" data-suffix="">—</span>
+    <span class="stat-label">시행계획 공개 학년도</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num" data-target="546" data-suffix="명">—</span>
+    <span class="stat-label">자유전공 총 선발 인원</span>
+  </div>
+</div>
+
+<!-- ── NOTICE LIST ── -->
+<section id="notices">
+  <div class="section-inner">
+    <p class="eyebrow reveal">게시판 전체 목록</p>
+    <h2 class="sec-title reveal d1">최신 공지사항 <br>9건 한눈에 보기</h2>
+    <p class="sec-body reveal d2">입학본부 공식 게시판에 게재된 공지사항입니다. 각 카드를 클릭하면 원문 페이지로 이동합니다.</p>
+
+    <div class="notice-grid">
+
+      <!-- 공지 1 -->
+      <a class="notice-card reveal d1" href="https://admission.snu.ac.kr/undergraduate/notice?md=v&bbsidx=170690" target="_blank">
+        <div class="notice-card-num">
+          공지 01
+          <span class="year-badge tag-blue">2027학년도</span>
+        </div>
+        <div class="notice-card-date">2026. 05. 29</div>
+        <h3>2027학년도 대학 신입학생 수시모집 안내</h3>
+        <p class="notice-card-body">수시모집 지원서식(PDF/HWP), 학교생활기록부 대체 서식, 기회균형 서식 등 제공. 서류 온라인 업로드 유의사항 PDF 11쪽 참조.</p>
+        <div class="tag-row">
+          <span class="tag tag-blue">수시모집</span>
+          <span class="tag tag-green">서식 제공</span>
+        </div>
+        <div class="notice-card-arrow">↗</div>
+      </a>
+
+      <!-- 공지 2 -->
+      <a class="notice-card reveal d2" href="https://admission.snu.ac.kr/undergraduate/notice?md=v&bbsidx=168854" target="_blank">
+        <div class="notice-card-num">
+          공지 02
+          <span class="year-badge tag-purple">2028학년도</span>
+        </div>
+        <div class="notice-card-date">2026. 04. 30</div>
+        <h3>2028학년도 대학 신입학생 입학전형 시행계획</h3>
+        <p class="notice-card-body">2028학년도 입학전형 확정 시행계획 PDF(726KB) 공개. 전형방법·모집인원·지원자격·일정 전체 수록.</p>
+        <div class="tag-row">
+          <span class="tag tag-purple">시행계획</span>
+          <span class="tag tag-blue">확정본</span>
+        </div>
+        <div class="notice-card-arrow">↗</div>
+      </a>
+
+      <!-- 공지 3 -->
+      <a class="notice-card reveal d3" href="https://admission.snu.ac.kr/undergraduate/notice?md=v&bbsidx=168638" target="_blank">
+        <div class="notice-card-num">
+          공지 03
+          <span class="year-badge tag-blue">2027학년도</span>
+        </div>
+        <div class="notice-card-date">2026. 04. 30</div>
+        <h3>2027학년도 서울대학교 학생부종합전형 안내 책자</h3>
+        <p class="notice-card-body">학생부종합전형 안내 PDF(14MB) + 시각장애인용 점자파일(brf, 47KB) 동시 제공.</p>
+        <div class="tag-row">
+          <span class="tag tag-blue">학종 안내</span>
+          <span class="tag tag-green">점자 제공</span>
+        </div>
+        <div class="notice-card-arrow">↗</div>
+      </a>
+
+      <!-- 공지 4 -->
+      <a class="notice-card reveal d1" href="https://admission.snu.ac.kr/undergraduate/notice?md=v&bbsidx=167609" target="_blank">
+        <div class="notice-card-num">
+          공지 04
+          <span class="year-badge tag-amber">교사 대상</span>
+        </div>
+        <div class="notice-card-date">2026. 04. 08</div>
+        <h3>2026 수도권 교사 대상 상담소 신청 및 접수 안내</h3>
+        <p class="notice-card-body">2026.07.08(수) 호암교수회관. 서울·인천·경기 고교 교사 대상. 6월 8일 오전 10시 온라인 선착순 접수.</p>
+        <div class="tag-row">
+          <span class="tag tag-amber">교사 상담</span>
+          <span class="tag tag-red">선착순</span>
+        </div>
+        <div class="notice-card-arrow">↗</div>
+      </a>
+
+      <!-- 공지 5 -->
+      <a class="notice-card reveal d2" href="https://admission.snu.ac.kr/undergraduate/notice?md=v&bbsidx=167069" target="_blank">
+        <div class="notice-card-num">
+          공지 05
+          <span class="year-badge tag-blue">2027학년도</span>
+        </div>
+        <div class="notice-card-date">2026. 03. 31</div>
+        <h3>2027학년도 대학 신입학생 입학전형 안내</h3>
+        <p class="notice-card-body">교육부 첨단분야 정원 조정으로 재료공학부·화학생물공학부·바이오시스템소재학부 모집인원 증원. PDF(8MB)+점자파일 제공.</p>
+        <div class="tag-row">
+          <span class="tag tag-blue">전형 안내</span>
+          <span class="tag tag-green">정원 증원</span>
+        </div>
+        <div class="notice-card-arrow">↗</div>
+      </a>
+
+      <!-- 공지 6 -->
+      <a class="notice-card reveal d3" href="https://admission.snu.ac.kr/undergraduate/notice?md=v&bbsidx=158712" target="_blank">
+        <div class="notice-card-num">
+          공지 06
+          <span class="year-badge tag-purple">2028학년도</span>
+        </div>
+        <div class="notice-card-date">2025. 09. 29</div>
+        <h3>2028학년도 대학 신입학생 입학전형 주요 사항 안내</h3>
+        <p class="notice-card-body">지역균형 2→3명 확대, 특목고 제한, 교과역량평가 20→40% 등 전형 구조 변경 사전 예고 발표.</p>
+        <div class="tag-row">
+          <span class="tag tag-purple">주요 변경</span>
+          <span class="tag tag-red">특목고 제한</span>
+        </div>
+        <div class="notice-card-arrow">↗</div>
+      </a>
+
+      <!-- 공지 7 -->
+      <a class="notice-card reveal d1" href="https://admission.snu.ac.kr/undergraduate/notice?md=v&bbsidx=156194" target="_blank">
+        <div class="notice-card-num">
+          공지 07
+          <span class="year-badge tag-purple">2028학년도</span>
+        </div>
+        <div class="notice-card-date">2025. 06. 30</div>
+        <h3>2028학년도 전공 연계 과목 선택 안내</h3>
+        <p class="notice-card-body">현 고2 대상. 전공과 연계된 고교 교과목 선택 가이드 PDF(161KB) 제공.</p>
+        <div class="tag-row">
+          <span class="tag tag-purple">현 고2</span>
+          <span class="tag tag-blue">과목 선택</span>
+        </div>
+        <div class="notice-card-arrow">↗</div>
+      </a>
+
+      <!-- 공지 8 -->
+      <a class="notice-card reveal d2" href="https://admission.snu.ac.kr/undergraduate/notice?md=v&bbsidx=154588" target="_blank">
+        <div class="notice-card-num">
+          공지 08
+          <span class="year-badge tag-blue">2027학년도</span>
+        </div>
+        <div class="notice-card-date">2025. 04. 30</div>
+        <h3>(수정) 2027학년도 대학 신입학생 입학전형 시행계획</h3>
+        <p class="notice-card-body">예·체능·음악 실기평가 권고안 반영 수정. 자유전공 546명(자유전공 123+인문 132+첨단 219) 확정. PDF(1,015KB).</p>
+        <div class="tag-row">
+          <span class="tag tag-blue">수정 공고</span>
+          <span class="tag tag-amber">자유전공</span>
+        </div>
+        <div class="notice-card-arrow">↗</div>
+      </a>
+
+      <!-- 공지 9 -->
+      <a class="notice-card reveal d3" href="https://admission.snu.ac.kr/undergraduate/notice?md=v&bbsidx=130170" target="_blank">
+        <div class="notice-card-num">
+          공지 09
+          <span class="year-badge" style="background:var(--color-gray-100);color:var(--color-gray-600)">상시 공지</span>
+        </div>
+        <div class="notice-card-date">2020. 11. 26</div>
+        <h3>서울대학교 교과이수기준</h3>
+        <p class="notice-card-body">2023학년도 이후 입학자 적용 교과이수기준 PDF(102KB). 참고용 2017~2022학년도 기준 별도 제공.</p>
+        <div class="tag-row">
+          <span class="tag" style="background:var(--color-gray-100);color:var(--color-gray-600)">교과이수</span>
+          <span class="tag" style="background:var(--color-gray-100);color:var(--color-gray-600)">필독</span>
+        </div>
+        <div class="notice-card-arrow">↗</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── 2028 주요 변경사항 ── -->
+<section id="changes" class="highlight-bg">
+  <div class="section-inner">
+    <p class="eyebrow reveal">2028학년도 전형 변화</p>
+    <h2 class="sec-title reveal d1">이렇게 바뀝니다</h2>
+    <p class="sec-body reveal d2">2025년 9월 발표, 2026년 4월 확정된 2028학년도 핵심 변경사항입니다.</p>
+
+    <div class="change-grid">
+      <div class="change-card reveal d1">
+        <div class="change-card-label">
+          <div class="change-card-label-dot" style="background:var(--color-blue-600)"></div>
+          수시모집 변경
+        </div>
+        <h3>지역균형 전형 개편</h3>
+        <ul class="item-list">
+          <li>학교당 추천 인원 <strong>2명 → 3명</strong>으로 확대</li>
+          <li>자사고·외고·국제고·과학고·영재학교 지역균형 지원 <strong>제한</strong></li>
+          <li>수능 최저학력기준 <strong>미적용</strong> 유지</li>
+          <li>정시 '나'군 지역균형 전형 <strong>폐지</strong> → 수시로 완전 통합</li>
+        </ul>
+      </div>
+      <div class="change-card reveal d2">
+        <div class="change-card-label">
+          <div class="change-card-label-dot" style="background:var(--color-purple-700)"></div>
+          정시모집 변경
+        </div>
+        <h3>교과역량평가 비중 확대</h3>
+        <ul class="item-list">
+          <li>일반전형 2단계 교과역량평가 <strong>20% → 40%</strong> 대폭 확대</li>
+          <li>수능 성적 + 학생부 정성평가 병행 유지</li>
+          <li>기회균형(농어촌·저소득·특수교육) 전형 유지</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 정원 변경 표 -->
+    <div class="reveal d3" style="margin-top:2rem">
+      <p class="eyebrow" style="margin-bottom:0.8rem">2027학년도 첨단분야 모집인원 변경</p>
+      <div style="background:var(--color-white);border-radius:var(--radius-xl);overflow:hidden;border:1px solid var(--color-gray-200)">
+        <table class="quota-table">
+          <thead>
+            <tr>
+              <th>모집단위</th>
+              <th>단과대학</th>
+              <th>기존</th>
+              <th>변경</th>
+              <th>증원</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>재료공학부</td>
+              <td style="color:var(--color-gray-600)">공과대학</td>
+              <td>89명</td>
+              <td><span class="quota-arrow">→</span> <span class="quota-new">104명</span></td>
+              <td><span class="quota-plus">+15명</span></td>
+            </tr>
+            <tr>
+              <td>화학생물공학부</td>
+              <td style="color:var(--color-gray-600)">공과대학</td>
+              <td>83명</td>
+              <td><span class="quota-arrow">→</span> <span class="quota-new">98명</span></td>
+              <td><span class="quota-plus">+15명</span></td>
+            </tr>
+            <tr>
+              <td>바이오시스템·소재학부</td>
+              <td style="color:var(--color-gray-600)">농업생명과학대학</td>
+              <td>36명</td>
+              <td><span class="quota-arrow">→</span> <span class="quota-new">51명</span></td>
+              <td><span class="quota-plus">+15명</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 자유전공 -->
+    <div class="reveal d4" style="margin-top:3rem">
+      <p class="eyebrow" style="margin-bottom:0.8rem">2027학년도 자유전공 제도 (총 546명)</p>
+      <div class="major-grid">
+        <div class="major-card">
+          <div class="major-card-num">123명</div>
+          <div class="major-card-sub">10개 단과대학 참여</div>
+          <div class="major-card-name">자유전공 트랙</div>
+        </div>
+        <div class="major-card">
+          <div class="major-card-num">132명</div>
+          <div class="major-card-sub">모집단위 제한</div>
+          <div class="major-card-name">인문계열 연계</div>
+        </div>
+        <div class="major-card">
+          <div class="major-card-num">219명</div>
+          <div class="major-card-sub">5개 특정 전공</div>
+          <div class="major-card-name">첨단융합 계열</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── 대상별 체크리스트 ── -->
+<section id="checklist">
+  <div class="section-inner">
+    <p class="eyebrow reveal">대상별 안내</p>
+    <h2 class="sec-title reveal d1">나에게 해당하는<br>공지를 확인하세요</h2>
+    <p class="sec-body reveal d2">수험생 유형과 입시 학년도에 따라 꼭 읽어야 할 공지가 다릅니다.</p>
+
+    <div class="checklist-grid">
+      <div class="checklist-card reveal d1">
+        <div class="checklist-icon">📚</div>
+        <div class="checklist-title">2027학년도 수시 지원자</div>
+        <div class="checklist-sub">현 고3 · 수시 준비 중</div>
+        <div class="check-item"><div class="check-icon">✓</div>공지① 수시모집 안내 PDF 정독</div>
+        <div class="check-item"><div class="check-icon">✓</div>공지③ 학생부종합전형 안내 책자 확인</div>
+        <div class="check-item"><div class="check-icon">✓</div>공지⑤ 첨단분야 모집인원 변경 확인</div>
+        <div class="check-item"><div class="check-icon">✓</div>공지⑨ 교과이수기준 자가 점검</div>
+      </div>
+      <div class="checklist-card reveal d2">
+        <div class="checklist-icon">🎯</div>
+        <div class="checklist-title">2028학년도 입시 준비자</div>
+        <div class="checklist-sub">현 고2 · 미리 준비 중</div>
+        <div class="check-item"><div class="check-icon">✓</div>공지② 2028 시행계획 PDF 필독</div>
+        <div class="check-item"><div class="check-icon">✓</div>공지⑥ 지역균형·정시 구조 변경 파악</div>
+        <div class="check-item"><div class="check-icon">✓</div>공지⑦ 전공 연계 과목 선택 가이드 확인</div>
+        <div class="check-item"><div class="check-icon">✓</div>공지⑨ 교과이수기준 미리 확인</div>
+      </div>
+      <div class="checklist-card reveal d3">
+        <div class="checklist-icon">👩‍🏫</div>
+        <div class="checklist-title">고교 교사·진학담당자</div>
+        <div class="checklist-sub">수도권 고교 담당 교사</div>
+        <div class="check-item"><div class="check-icon">✓</div>공지④ 교사 상담소 신청 확인</div>
+        <div class="check-item"><div class="check-icon">✓</div>6월 8일(월) 10:00 온라인 접수</div>
+        <div class="check-item"><div class="check-icon">✓</div>2024·2025 연속 참여교 신청 불가 확인</div>
+        <div class="check-item"><div class="check-icon">✓</div>학교 단위 신청 (2~5명 이내)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── 교사 상담소 상세 ── -->
+<section id="consult" style="background:var(--color-gray-50)">
+  <div class="section-inner">
+    <p class="eyebrow reveal">2026 교사 대상 상담소</p>
+    <h2 class="sec-title reveal d1">고교 교사<br>입시 상담소 안내</h2>
+
+    <div class="consult-card reveal d2">
+      <div>
+        <p style="font-size:0.85rem;font-weight:600;color:var(--color-gray-600);margin-bottom:1rem;letter-spacing:0.04em;text-transform:uppercase">운영 정보</p>
+        <div class="consult-info-row">
+          <span class="consult-key">일시</span>
+          <span class="consult-val"><strong>2026년 7월 8일(수)</strong></span>
+        </div>
+        <div class="consult-info-row">
+          <span class="consult-key">장소</span>
+          <span class="consult-val">서울대학교 호암교수회관 무궁화홀</span>
+        </div>
+        <div class="consult-info-row">
+          <span class="consult-key">운영</span>
+          <span class="consult-val">6개 시간대 · 회당 10개교 · 총 60개교</span>
+        </div>
+        <div class="consult-info-row">
+          <span class="consult-key">대상</span>
+          <span class="consult-val">서울·인천·경기 고교 교사 (학교 단위 신청)</span>
+        </div>
+        <div class="consult-info-row">
+          <span class="consult-key">접수</span>
+          <span class="consult-val"><strong>6월 8일(월) 10:00</strong> 온라인 선착순</span>
+        </div>
+        <div class="consult-info-row">
+          <span class="consult-key">문의</span>
+          <span class="consult-val">02-880-6974</span>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:0.85rem;font-weight:600;color:var(--color-gray-600);margin-bottom:1rem;letter-spacing:0.04em;text-transform:uppercase">연속 참여 제한</p>
+        <ul class="warn-list">
+          <li>2024년·2025년 <strong>연속 참여 고교</strong> → 2026년 신청 불가</li>
+          <li>2025년·2026년 연속 참여 고교 → 2027년 신청 제한</li>
+          <li>수도권 외 지역 고교는 별도 '고교 상담' 프로그램 신청 필요</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── NOTICE BOX + LINKS ── -->
+<section>
+  <div class="section-inner" style="text-align:center">
+    <p class="eyebrow reveal">유의사항</p>
+    <h2 class="sec-title reveal d1">반드시 원문을 확인하세요</h2>
+    <div class="notice-box reveal d2">
+      <span style="font-size:1.3rem;flex-shrink:0;margin-top:1px">⚠️</span>
+      <p>본 자료는 <strong>2026년 6월 18일 기준</strong> 공개된 정보를 정리한 것입니다. 세부 모집인원·지원자격·제출서류·전형일정 등 중요한 내용은 모두 첨부 PDF에 수록되어 있습니다. 실제 지원 전에는 반드시 <strong>서울대학교 입학본부 공식 사이트</strong>에서 원본 파일을 다운로드하여 확인하십시오.</p>
+    </div>
+    <div class="link-row reveal d3">
+      <a href="https://admission.snu.ac.kr/undergraduate/notice" target="_blank" class="link-pill">🏛 공지사항 게시판</a>
+      <a href="https://admission.snu.ac.kr" target="_blank" class="link-pill">🔗 서울대 입학본부</a>
+      <a href="https://www.adiga.kr" target="_blank" class="link-pill">📊 대입정보포털</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>서울대학교 입시정보 정리 &nbsp;·&nbsp; 수집일: 2026년 6월 18일</p>
+  <p style="margin-top:6px">
+    출처:
+    <a href="https://admission.snu.ac.kr/undergraduate/notice" target="_blank">admission.snu.ac.kr</a>
+  </p>
+</footer>
+
+<script>
+// Scroll reveal
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revObs.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+// Counter animation
+function animCount(el) {
+  const target = +el.dataset.target;
+  const suffix = el.dataset.suffix || '';
+  const dur = 1600, start = performance.now();
+  const tick = now => {
+    const p = Math.min((now - start) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 4);
+    el.textContent = Math.round(eased * target).toLocaleString() + suffix;
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+const cObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { animCount(e.target); cObs.unobserve(e.target); } });
+}, { threshold: 0.5 });
+document.querySelectorAll('.stat-num[data-target]').forEach(el => cObs.observe(el));
+
+// Nav border on scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('main-nav').style.borderBottomColor =
+    window.scrollY > 10 ? 'rgba(0,0,0,0.12)' : 'rgba(0,0,0,0.08)';
+}, { passive: true });
+</script>
+</body>
+</html>
